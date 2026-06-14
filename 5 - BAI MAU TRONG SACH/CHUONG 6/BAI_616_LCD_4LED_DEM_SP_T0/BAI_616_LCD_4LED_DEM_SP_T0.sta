@@ -1,0 +1,63 @@
+
+ROM used: 1180 (4%)
+          1180 (4%) including unused fragments
+
+          1 Average locations per line
+          4 Average locations per statement
+
+RAM used: 31 (2%) at main() level
+          41 (2%) worst case
+
+Stack used: 7 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   37    22   7  BAI_616_LCD_4LED_DEM_SP_T0.c
+  707   247  84  TV_PICKIT2_SHIFT_1.C
+  451     0   0  C:\Program Files\PICC\devices\18F4550.H
+   87    25   9  TV_PICKIT2_SHIFT_LCD.C
+----- -----
+ 1282   294 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     40   2   1             @delay_ms1
+0     32   1   0             @const106
+0     42   2   3   271  4.3  XUAT_1BYTE
+0     32   1   0   152  1.8  SET_UP_PORT_IC_CHOT
+0     46   2   0   119  1.7  MO_IC_74573_A_THONG_DL
+0     44   2   4   231  2.3  XUAT_4LED_7DOAN_4SO
+0    286  12   4   465  4.8  XUAT_4LED_7DOAN_GIAIMA_XOA_SO0
+0     66   3   5             @DIV1616
+0     44   2   0   172  1.8  XUAT_GLCD_LCD
+0     16   1   2    80  2.7  XUAT_LCD20X4
+0     26   1   1   102  2.1  LCD_XUAT_8BIT
+0     18   1   1    61  1.6  LCD_COMMAND
+0     18   1   1    61  1.6  LCD_DATA
+0     72   3   0   245  1.8  SETUP_LCD
+0     20   1   0             @const239
+0     26   1   3   147  3.7  LCD_GOTO_XY
+0    150   6   2   169  3.1  HIENTHI_LCD
+0    150   6   0   385  5.0  MAIN
+0     14   1   0   323  4.0  @const248
+0     34   1   2             @PSTRINGC_228
+
+Program metrics:
+    Functions               15
+    Statements              294
+    Comments                299
+    Volume (V)              5277
+    Difficilty (D)          41.8
+    Effort to implement (E) 220615
+    Time to implement (T)   3 hours, 24 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   8
+    Maintainability (MI)    122
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE  1176  31588  
+
+
+

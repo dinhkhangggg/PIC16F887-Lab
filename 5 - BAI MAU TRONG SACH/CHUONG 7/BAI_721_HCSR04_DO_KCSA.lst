@@ -1,0 +1,1274 @@
+CCS PCH C Compiler, Version 4.104, 5967               09-Sep-15 22:36
+
+               Filename: E:\VI_XU_LY\mau C7\BAI_721_HCSR04_DO_KCSA.lst
+
+               ROM used: 2728 bytes (8%)
+                         Largest free fragment is 30036
+               RAM used: 59 (3%) at main() level
+                         75 (4%) worst case
+               Stack:    5 worst case (4 in main + 1 for interrupts)
+
+*
+0000:  GOTO   08C8
+*
+0008:  MOVWF  04
+000A:  MOVFF  FD8,05
+000E:  MOVFF  FE0,06
+0012:  MOVLB  0
+0014:  MOVFF  FE9,0C
+0018:  MOVFF  FEA,07
+001C:  MOVFF  FE1,08
+0020:  MOVFF  FE2,09
+0024:  MOVFF  FD9,0A
+0028:  MOVFF  FDA,0B
+002C:  MOVFF  FF3,12
+0030:  MOVFF  FF4,13
+0034:  MOVFF  FFA,14
+0038:  MOVFF  00,0E
+003C:  MOVFF  01,0F
+0040:  MOVFF  02,10
+0044:  MOVFF  03,11
+0048:  BTFSS  F9D.0
+004A:  GOTO   0054
+004E:  BTFSC  F9E.0
+0050:  GOTO   00C0
+0054:  MOVFF  0E,00
+0058:  MOVFF  0F,01
+005C:  MOVFF  10,02
+0060:  MOVFF  11,03
+0064:  MOVFF  0C,FE9
+0068:  MOVFF  07,FEA
+006C:  BSF    07.7
+006E:  MOVFF  08,FE1
+0072:  MOVFF  09,FE2
+0076:  MOVFF  0A,FD9
+007A:  MOVFF  0B,FDA
+007E:  MOVFF  12,FF3
+0082:  MOVFF  13,FF4
+0086:  MOVFF  14,FFA
+008A:  MOVF   04,W
+008C:  MOVFF  06,FE0
+0090:  MOVFF  05,FD8
+0094:  RETFIE 0
+.................... #INCLUDE <TV_PICKIT2_SHIFT_1.c> 
+.................... #INCLUDE    <18F4550.H> 
+.................... //////// Standard Header file for the PIC18F4550 device //////////////// 
+.................... #device PIC18F4550 
+.................... #list 
+....................  
+.................... #DEVICE     ADC=10 
+.................... #FUSES      NOWDT,PUT,HS,NOPROTECT,NOLVP,CPUDIV1 
+.................... #USE        I2C(MASTER,SLOW,SDA=PIN_B0,SCL=PIN_B1) 
+.................... #USE        DELAY(CLOCK=20000000) 
+*
+032C:  CLRF   FEA
+032E:  MOVLW  38
+0330:  MOVWF  FE9
+0332:  MOVF   FEF,W
+0334:  BZ    0350
+0336:  MOVLW  06
+0338:  MOVWF  01
+033A:  CLRF   00
+033C:  DECFSZ 00,F
+033E:  BRA    033C
+0340:  DECFSZ 01,F
+0342:  BRA    033A
+0344:  MOVLW  7B
+0346:  MOVWF  00
+0348:  DECFSZ 00,F
+034A:  BRA    0348
+034C:  DECFSZ FEF,F
+034E:  BRA    0336
+0350:  RETLW  00
+.................... //#USE        rs232(baud=9600, xmit=PIN_C6,rcv=PIN_C7) 
+.................... //NUT NHAN: 
+.................... #DEFINE  BT0     PIN_B5 
+.................... #DEFINE  BT1     PIN_B4 
+.................... #DEFINE  BT2     PIN_B3 
+.................... #DEFINE  BT3     PIN_B2 
+....................  
+.................... #DEFINE  ON      BT0       //DK LED DON, MOTOR 
+.................... #DEFINE  OFF     BT1 
+.................... #DEFINE  INV     BT2 
+....................  
+.................... #DEFINE  UP      BT0    //DK LED DON 
+.................... #DEFINE  DW      BT1 
+.................... #DEFINE  CLR     BT2 
+.................... #DEFINE  MOD     BT3 
+....................  
+.................... #DEFINE  STOP    BT3 
+....................  
+.................... #DEFINE  ON1     BT0      
+.................... #DEFINE  OFF1    BT1 
+.................... #DEFINE  ON2     BT2        
+.................... #DEFINE  OFF2    BT3 
+....................  
+....................  
+.................... #DEFINE     TRIGGER      PIN_E2 
+.................... #DEFINE     ECHO         PIN_E1 
+.................... //   IC74138_A    PIN_B6   //OUTPUT GIAI MA 2 SANG 4 TICH CUC MUC 0 
+.................... //   IC74138_B    PIN_B7   //OUTPUT GIAI MA 2 SANG 4 TICH CUC MUC 0 
+....................  
+.................... //          ENCODER  PIN_C0   //RC0/T13CKI 
+....................  
+.................... //          CB_KC    PIN_A2   //RA2/AN2 
+.................... //          PIR      PIN_A3   //RA3/AN3 
+.................... //          CBXUNG   PIN_A4   //RA4/T0CKI 
+.................... //          LEDTHU   PIN_A4   //RA4/T0CKI//SW802 
+....................  
+.................... //          CB_KCSA_TRIGGER  PIN_E2   //RE2/SDO  DUNG CHUNG 
+.................... //          CB_KCSA_RCHO     PIN_E1   //RE1 
+....................  
+.................... //          CB_TCS3200_OUT    PIN_E1   //RE1 //CAM BIEN MAU TCS3200 
+.................... //          CB_TCS3200_S0     B12      //LAY TU MBI5026 
+.................... //          CB_TCS3200_S1     B13      //LAY TU MBI5026 
+.................... //          CB_TCS3200_S2     B14      //LAY TU MBI5026 
+.................... //          CB_TCS3200_S3     B15      //LAY TU MBI5026 
+....................  
+.................... //          CB_POWER  SW803 
+.................... //          CB_GAS      AIN3_PCF8591T   //RE1 
+.................... //          CB_QUANG    AIN2_PCF8591T    
+.................... //          CB_LM35B    AIN1_PCF8591T   //RA1/AN1 
+.................... //          CB_LM35A    AIN0_PCF8591T   //RE1/AN0 
+....................  
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... #DEFINE      ENABLE_573A      PIN_D1         //CS0 CUA A 
+.................... #DEFINE      ENABLE_573B      PIN_D0         //CS1 CUA B 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... #DEFINE      SSDO             PIN_E2         //CHUNG TAT CA 
+.................... #DEFINE      SSCK             PIN_E0         //CHUNG TAT CA 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... #DEFINE      RCK_4LED7DOAN    PIN_D7         //A - 4 BYTE 
+.................... #DEFINE      G_4LED7DOAN      PIN_D6         //A - 4 BYTE 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX     
+.................... #DEFINE      RCK_MATRANLED    PIN_D7         //B - 3 BYTE DAO 
+.................... #DEFINE      G_MATRANLED      PIN_D6         //B - 3 BYTE DAO 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... #DEFINE      RCK_32LED        PIN_D5         //A - 4 BYTE 
+.................... #DEFINE      G_32LED          PIN_D4         //A - 4 BYTE 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  
+.................... #DEFINE      RCK_8LEDQUET     PIN_D5         //B - 2 BYTE DAO 
+.................... #DEFINE      G_8LEDQUET       PIN_D4         //B - 2 BYTE DAO 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... #DEFINE      RCK_LCD20X4      PIN_D3         //A - 2 BYTE DAO 
+.................... #DEFINE      G_LCD20X4         PIN_D2         //A - 2 BYTE DAO 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  
+.................... #DEFINE      RCK_BUZERELAY    PIN_D3     //B - 1 BYTE  
+.................... #DEFINE      G_BUZERELAY      PIN_D2         //B - 1 BYTE  
+....................  
+.................... VOID XUAT_LCD20X4(UNSIGNED INT8 LCD_SIGNAL,LCD_INS_HTHI); 
+....................  
+.................... VOID XUAT_BUZZER_RELAY(); 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    
+.................... #DEFINE     CHOT_2_IC_74573_A_B  OUTPUT_D(0XFC) 
+....................  
+.................... UNSIGNED INT8 TIN_HIEU_DK_74573_A; 
+.................... #BIT G_4A         = TIN_HIEU_DK_74573_A.6 
+.................... #BIT G_32A        = TIN_HIEU_DK_74573_A.4 
+.................... #BIT G_LCDA       = TIN_HIEU_DK_74573_A.2 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX          
+.................... #DEFINE     MO_32_LED_DON        G_32A=0; //OUTPUT_LOW(G_32LED)  
+.................... #DEFINE     TAT_32_LED_DON       G_32A=1; //OUTPUT_HIGH(G_32LED)  
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX          
+.................... #DEFINE     MO_4_LED_7DOAN       G_4A=0;  //OUTPUT_LOW(G_4LED7DOAN) 
+.................... #DEFINE     TAT_4_LED_7DOAN      G_4A=1;  //OUTPUT_HIGH(G_4LED7DOAN) 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  
+.................... #DEFINE     MO_GLCD_LCD           G_LCDA=0;   //OUTPUT_LOW(G_LCD20X4) 
+.................... #DEFINE     TAT_GLCD_LCD          G_LCDA=1;   // OUTPUT_LOW(G_LCD20X4) 
+....................  
+.................... UNSIGNED INT8 TIN_HIEU_DK_74573_B;   
+.................... #BIT G_MTB        = TIN_HIEU_DK_74573_B.6 
+.................... #BIT G_8B         = TIN_HIEU_DK_74573_B.4 
+.................... #BIT G_RBDCB      = TIN_HIEU_DK_74573_B.2 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  
+.................... #DEFINE     MO_LED_MATRAN        G_MTB=0; //OUTPUT_LOW(G_MATRANLED) 
+.................... #DEFINE     TAT_LED_MATRAN       G_MTB=1; //OUTPUT_LOW(G_MATRANLED) 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX        
+.................... #DEFINE     MO_8_LED_QUET        G_8B=0;  //OUTPUT_LOW(G_8LEDQUET) 
+.................... #DEFINE     TAT_8_LED_QUET       G_8B=1;  //OUTPUT_LOW(G_8LEDQUET) 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX          
+.................... #DEFINE     MO_RELAY_BUZZER_DC   G_RBDCB=0;  //OUTPUT_LOW(G_BUZERELAY) 
+.................... #DEFINE     TAT_RELAY_BUZZER_DC  G_RBDCB=1;  //OUTPUT_LOW(G_BUZERELAY) 
+....................  
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH KIEM TRA PHIM BT1 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... UNSIGNED INT8 DL_BTN=0; 
+.................... INT1 PHIM_BT0(UNSIGNED INT16 DL) 
+.................... {   
+....................     IF (!INPUT(BT0)) 
+....................     {   
+....................       DL_BTN++; 
+....................       IF(DL_BTN==1) RETURN(1); 
+....................       ELSE 
+....................       { 
+....................          IF (DL_BTN>= DL) 
+....................          DL_BTN = 0; 
+....................       } 
+....................     } 
+....................     ELSE    
+....................     { 
+....................       RETURN(0); 
+....................     } 
+.................... }  
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH KIEM TRA PHIM BT1 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... INT1 PHIM_BT1(UNSIGNED INT16 DL ) 
+.................... {   
+....................     IF (!INPUT(BT1)) 
+....................     {   
+....................       DL_BTN++; 
+....................       IF(DL_BTN==1) RETURN(1); 
+....................       ELSE 
+....................       { 
+....................          IF (DL_BTN>= DL) 
+....................          DL_BTN =0; 
+....................       } 
+....................     } 
+....................     ELSE    
+....................     { 
+....................       RETURN(0); 
+....................     } 
+.................... }  
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH KIEM TRA PHIM BT2       
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX                                     
+.................... INT1 PHIM_BT2(UNSIGNED INT16 DL ) 
+.................... {                                         
+....................     IF (!INPUT(BT2)) 
+....................     {   
+....................       DL_BTN++; 
+....................       IF(DL_BTN==1) RETURN(1); 
+....................       ELSE 
+....................       { 
+....................          IF (DL_BTN>= DL) 
+....................          DL_BTN =0; 
+....................       } 
+....................     } 
+....................     ELSE    
+....................     { 
+....................       RETURN(0); 
+....................     }                                           
+.................... }       
+....................  
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH KIEM TRA PHIM BT3 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... INT1 PHIM_BT3(UNSIGNED INT16 DL,  UNSIGNED INT8 SOLAN  ) 
+.................... {   
+....................     IF (!INPUT(BT3)) 
+....................     {   
+....................       DL_BTN++; 
+....................       IF(DL_BTN==1) RETURN(1); 
+....................       ELSE 
+....................       { 
+....................          IF (DL_BTN>= DL) 
+....................          DL_BTN =SOLAN; 
+....................       } 
+....................     } 
+....................     ELSE    
+....................     { 
+....................       //DL_BTN =0; 
+....................       RETURN(0); 
+....................     } 
+.................... }  
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //KHAI BAO DU LIEU 16 BIT CHO MODULE RELAY, TRIAC, BUZZER, DONG CO 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... UNSIGNED INT16 RBDC; 
+.................... #BIT STEP_MOTOR_ENABLE  = RBDC.0    //1=ENA,0=DIS 
+.................... #BIT STEP_MOTOR_IN1     = RBDC.1     
+.................... #BIT STEP_MOTOR_IN2     = RBDC.2 
+.................... #BIT STEP_MOTOR_IN3     = RBDC.3 
+.................... #BIT STEP_MOTOR_IN4     = RBDC.4 
+.................... #BIT DC_ENABLE          = RBDC.5    //1=ENA,0=DIS 
+.................... #BIT PWRKEY             = RBDC.6    //KHOI TAO SIM900 
+....................  
+.................... #BIT BUZZER             = RBDC.8    //1=ON,0=OFF 
+.................... #BIT TRIAC_1            = RBDC.9    //1=ON,0=OFF 
+.................... #BIT TRIAC_2            = RBDC.10   //1=ON,0=OFF 
+.................... #BIT RELAY_1            = RBDC.11   //0=ON,1=OFF 
+.................... #BIT RELAY_2            = RBDC.12   //0=ON,1=OFF 
+....................  
+.................... //HAM 103 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON KHOI TAO IC CHOT 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX          
+.................... #DEFINE     CHO_IC_74573_A_GOI_DU_LIEU     OUTPUT_HIGH(ENABLE_573A) 
+.................... #DEFINE     CHOT_IC_74573_A_GOI_DU_LIEU    OUTPUT_LOW(ENABLE_573A) 
+....................  
+.................... #DEFINE     CHO_IC_74573_B_GOI_DU_LIEU     OUTPUT_HIGH(ENABLE_573B) 
+.................... #DEFINE     CHOT_IC_74573_B_GOI_DU_LIEU    OUTPUT_LOW(ENABLE_573B) 
+.................... VOID MO_IC_74573_A_THONG_DL(); 
+....................  
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    
+.................... CONST UNSIGNED CHAR MA7DOAN[16]= {0XC0,0XF9,0xA4,0XB0,0X99,0X92,0X82,0XF8, 
+.................... 0X80,0X90,0x88, 0x83, 0xC6, 0xA1, 0x86, 0x8E}; 
+.................... #DEFINE     MASO0    0XC0 
+.................... #DEFINE     MASO1    0XF9 
+.................... #DEFINE     MASO2    0XA4 
+.................... #DEFINE     MASO3    0XB0 
+.................... #DEFINE     MASO4    0X99 
+.................... #DEFINE     MASO5    0X92 
+.................... #DEFINE     MASO6    0X82 
+.................... #DEFINE     MASO7    0XF8 
+....................  
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  
+.................... //HAM 102 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX     
+.................... //XUAT 1 BYTE RA THANH GHI DICH 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX     
+.................... VOID XUAT_1BYTE(UNSIGNED INT8 BYTEXUAT) 
+.................... { 
+....................    UNSIGNED INT8   SB,X;    
+....................    #BIT BSERI  = X.7 
+....................    X = BYTEXUAT; 
+*
+0164:  MOVFF  43,45
+....................    FOR (SB=0;SB<8;SB++) 
+0168:  CLRF   44
+016A:  MOVF   44,W
+016C:  SUBLW  07
+016E:  BNC   018C
+....................       {                                                  
+....................          OUTPUT_BIT(SSDO,BSERI);     
+0170:  BTFSC  45.7
+0172:  BRA    0178
+0174:  BCF    F8D.2
+0176:  BRA    017A
+0178:  BSF    F8D.2
+017A:  BCF    F96.2
+....................          OUTPUT_LOW(SSCK); OUTPUT_HIGH(SSCK); 
+017C:  BCF    F96.0
+017E:  BCF    F8D.0
+0180:  BCF    F96.0
+0182:  BSF    F8D.0
+....................          X= X<<1;          
+0184:  BCF    FD8.0
+0186:  RLCF   45,F
+....................      } 
+0188:  INCF   44,F
+018A:  BRA    016A
+.................... } 
+018C:  RETLW  00
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  
+.................... //HAM 301 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON XUAT 4 BYTE RA 32 LED DON 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID XUAT_32LED_DON_4BYTE(UNSIGNED INT8 BLD3,BLD2,BLD1,BLD0) 
+.................... {      
+....................       XUAT_1BYTE(BLD3);           
+*
+089C:  MOVFF  37,43
+08A0:  RCALL  0164
+....................       XUAT_1BYTE(BLD2); 
+08A2:  MOVFF  38,43
+08A6:  RCALL  0164
+....................       XUAT_1BYTE(BLD1);           
+08A8:  MOVFF  39,43
+08AC:  RCALL  0164
+....................       XUAT_1BYTE(BLD0);             
+08AE:  MOVFF  3A,43
+08B2:  RCALL  0164
+....................       MO_32_LED_DON;       
+08B4:  BCF    16.4
+....................       MO_IC_74573_A_THONG_DL();             
+08B6:  RCALL  018E
+....................       OUTPUT_HIGH(RCK_32LED);    OUTPUT_LOW(RCK_32LED); 
+08B8:  BCF    F95.5
+08BA:  BSF    F8C.5
+08BC:  BCF    F95.5
+08BE:  BCF    F8C.5
+....................       CHOT_IC_74573_A_GOI_DU_LIEU;       
+08C0:  BCF    F95.1
+08C2:  BCF    F8C.1
+.................... } 
+08C4:  GOTO   0A9A (RETURN)
+.................... //HAM 302 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON XUAT 2 WORD 16 BITRA 32 LED DON 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID XUAT_32LED_DON_2WORD(UNSIGNED INT16 WLD1, UNSIGNED INT16 WLD0) 
+.................... {      
+....................      UNSIGNED INT8  B3,B2,B1,B0; 
+....................      B3 = WLD1>>8;  B2 = WLD1;  
+....................      B1 = WLD0>>8;  B0 = WLD0; 
+....................      XUAT_32LED_DON_4BYTE(B3,B2,B1,B0); 
+.................... } 
+.................... //HAM 303 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON XUAT 1 DOUBLE WORD RA 32 LED DON 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID XUAT_32LED_DON_1DW(UNSIGNED LONG LONG DWLD) 
+.................... {      
+....................      UNSIGNED INT16  WD1,WD0; 
+....................      WD1 = DWLD>>16;  WD0 = DWLD; 
+....................      XUAT_32LED_DON_2WORD(WD1,WD0); 
+.................... } 
+....................  
+.................... //HAM 304 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON MO 32 LED DON SANG 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID MO_32LED_DON() 
+.................... {         
+....................      XUAT_32LED_DON_1DW(0XFFFFFFFF); 
+.................... } 
+.................... //HAM 305 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON TAT 32 LED DON  
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID TAT_32LED_DON() 
+.................... {         
+....................      XUAT_32LED_DON_1DW(0); 
+.................... } 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX     
+.................... //XUAT 1 BIT ROI TRA LAI KET QUA SAU KHI DICH DI 1 BIT 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX     
+.................... UNSIGNED  INT8 XUAT_1BIT(UNSIGNED INT8 BYTEXUAT) 
+.................... { 
+....................       UNSIGNED INT8   XBITX;    
+....................       #BIT BSERIX  = XBITX.0 
+....................       XBITX = BYTEXUAT; 
+....................                                              
+....................       OUTPUT_BIT(SSDO,BSERIX);     
+....................       OUTPUT_LOW(SSCK); OUTPUT_HIGH(SSCK); 
+....................       XBITX= XBITX>>1;    
+....................       RETURN(XBITX);   
+.................... } 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  
+.................... //HAM 101 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX     
+.................... //HAM KHOI TAO CAC PORT VA IC CHOT 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX     
+.................... VOID SET_UP_PORT_IC_CHOT() 
+.................... {      
+....................       SET_TRIS_D(0x00);     
+*
+00C8:  MOVLW  00
+00CA:  MOVWF  F95
+....................       SET_TRIS_E(0X00); 
+00CC:  MOVWF  F96
+....................       OUTPUT_D(0XFF); 
+00CE:  CLRF   F95
+00D0:  MOVLW  FF
+00D2:  MOVWF  F8C
+....................       TIN_HIEU_DK_74573_A=0XFF;   
+00D4:  MOVWF  16
+....................       TIN_HIEU_DK_74573_B=0XFF;       
+00D6:  MOVWF  17
+....................       CHOT_IC_74573_A_GOI_DU_LIEU; 
+00D8:  BCF    F95.1
+00DA:  BCF    F8C.1
+....................       CHOT_IC_74573_B_GOI_DU_LIEU;   
+00DC:  BCF    F95.0
+00DE:  BCF    F8C.0
+....................       RBDC=0; 
+00E0:  CLRF   1A
+00E2:  CLRF   19
+.................... } 
+00E4:  GOTO   0900 (RETURN)
+.................... //HAM 104 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX     
+.................... //XUAT CÁC THIEU DIEU KHIEN  
+.................... //GIU NGUYEN CAC TRANG THAI CUA 2 MODULE KHAC 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX     
+.................... VOID MO_IC_74573_A_THONG_DL() 
+.................... {      
+....................       OUTPUT_D(0X00); 
+*
+018E:  CLRF   F95
+0190:  CLRF   F8C
+....................       OUTPUT_BIT(G_32LED,G_32A); 
+0192:  BTFSC  16.4
+0194:  BRA    019A
+0196:  BCF    F8C.4
+0198:  BRA    019C
+019A:  BSF    F8C.4
+019C:  BCF    F95.4
+....................       OUTPUT_BIT(G_4LED7DOAN,G_4A); 
+019E:  BTFSC  16.6
+01A0:  BRA    01A6
+01A2:  BCF    F8C.6
+01A4:  BRA    01A8
+01A6:  BSF    F8C.6
+01A8:  BCF    F95.6
+....................       OUTPUT_BIT(G_LCD20X4,G_LCDA);   
+01AA:  BTFSC  16.2
+01AC:  BRA    01B2
+01AE:  BCF    F8C.2
+01B0:  BRA    01B4
+01B2:  BSF    F8C.2
+01B4:  BCF    F95.2
+....................       CHO_IC_74573_A_GOI_DU_LIEU; 
+01B6:  BCF    F95.1
+01B8:  BSF    F8C.1
+.................... } 
+01BA:  RETLW  00
+.................... VOID MO_IC_74573_B_THONG_DL() 
+.................... {      
+....................       OUTPUT_D(0X00); 
+....................       OUTPUT_BIT(G_MATRANLED,G_MTB); 
+....................       OUTPUT_BIT(G_8LEDQUET,G_8B); 
+....................       OUTPUT_BIT(G_BUZERELAY,G_RBDCB);  
+....................       CHO_IC_74573_B_GOI_DU_LIEU; 
+.................... } 
+.................... //ham 401 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON XUAT 4 BYTE RA 4 LED 7 DOAN 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID XUAT_4LED_7DOAN_4SO(UNSIGNED INT BL743,BL742,BL741,BL740) 
+.................... {      
+....................       XUAT_1BYTE(BL740);   XUAT_1BYTE(BL741); 
+01BC:  MOVFF  42,43
+01C0:  RCALL  0164
+01C2:  MOVFF  41,43
+01C6:  RCALL  0164
+....................       XUAT_1BYTE(BL742);   XUAT_1BYTE(BL743); 
+01C8:  MOVFF  40,43
+01CC:  RCALL  0164
+01CE:  MOVFF  3F,43
+01D2:  RCALL  0164
+....................        
+....................       MO_4_LED_7DOAN; 
+01D4:  BCF    16.6
+....................       MO_IC_74573_A_THONG_DL(); 
+01D6:  RCALL  018E
+....................         
+....................       OUTPUT_LOW(RCK_4LED7DOAN);   OUTPUT_HIGH(RCK_4LED7DOAN);  
+01D8:  BCF    F95.7
+01DA:  BCF    F8C.7
+01DC:  BCF    F95.7
+01DE:  BSF    F8C.7
+....................       CHOT_IC_74573_A_GOI_DU_LIEU; 
+01E0:  BCF    F95.1
+01E2:  BCF    F8C.1
+.................... } 
+01E4:  GOTO   0302 (RETURN)
+.................... //ham 404 
+.................... VOID XUAT_4LED_7DOAN_3SO(UNSIGNED INT BL742,BL741,BL740) 
+.................... {      
+....................      XUAT_4LED_7DOAN_4SO(0XFF,BL742,BL741,BL740); 
+.................... } 
+.................... //ham 403 
+.................... VOID XUAT_4LED_7DOAN_2SO(UNSIGNED INT BL741,BL740) 
+.................... {      
+....................      XUAT_4LED_7DOAN_4SO(0XFF,0XFF,BL741,BL740); 
+.................... } 
+.................... //ham 402 
+.................... VOID XUAT_4LED_7DOAN_1SO(UNSIGNED INT BL740) 
+.................... {      
+....................      XUAT_4LED_7DOAN_4SO(0XFF,0XFF,0XFF,BL740); 
+.................... } 
+....................  
+.................... //ham 405 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON HIEN THI DU LIEU 16 BIT TREN 4 LED 7 DOAN 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... UNSIGNED CHAR DONVI4,CHUC4,TRAM4,NGAN4; 
+.................... VOID  XUAT_4LED_7DOAN_GIAIMA_XOA_SO0 (UNSIGNED INT16 TAM) 
+.................... {          
+....................       DONVI4 = MA7DOAN[TAM %10];          
+01E8:  MOVFF  3E,42
+01EC:  MOVFF  3D,41
+01F0:  CLRF   44
+01F2:  MOVLW  0A
+01F4:  MOVWF  43
+01F6:  RCALL  0122
+01F8:  MOVFF  03,40
+01FC:  MOVFF  03,03
+0200:  MOVF   00,W
+0202:  MOVFF  FF2,3F
+0206:  BCF    FF2.7
+0208:  RCALL  0096
+020A:  BTFSC  3F.7
+020C:  BSF    FF2.7
+020E:  MOVWF  1B
+....................       CHUC4  = MA7DOAN[TAM/10%10]; 
+0210:  MOVFF  3E,42
+0214:  MOVFF  3D,41
+0218:  CLRF   44
+021A:  MOVLW  0A
+021C:  MOVWF  43
+021E:  RCALL  0122
+0220:  MOVFF  02,40
+0224:  MOVFF  01,3F
+0228:  MOVFF  02,42
+022C:  MOVFF  01,41
+0230:  CLRF   44
+0232:  MOVLW  0A
+0234:  MOVWF  43
+0236:  RCALL  0122
+0238:  MOVFF  03,40
+023C:  MOVFF  03,03
+0240:  MOVF   00,W
+0242:  MOVFF  FF2,3F
+0246:  BCF    FF2.7
+0248:  RCALL  0096
+024A:  BTFSC  3F.7
+024C:  BSF    FF2.7
+024E:  MOVWF  1C
+....................       TRAM4  = MA7DOAN[TAM/100%10];  
+0250:  MOVFF  3E,42
+0254:  MOVFF  3D,41
+0258:  CLRF   44
+025A:  MOVLW  64
+025C:  MOVWF  43
+025E:  RCALL  0122
+0260:  MOVFF  02,40
+0264:  MOVFF  01,3F
+0268:  MOVFF  02,42
+026C:  MOVFF  01,41
+0270:  CLRF   44
+0272:  MOVLW  0A
+0274:  MOVWF  43
+0276:  RCALL  0122
+0278:  MOVFF  03,40
+027C:  MOVFF  03,03
+0280:  MOVF   00,W
+0282:  MOVFF  FF2,3F
+0286:  BCF    FF2.7
+0288:  RCALL  0096
+028A:  BTFSC  3F.7
+028C:  BSF    FF2.7
+028E:  MOVWF  1D
+....................       NGAN4  = MA7DOAN[TAM/1000%10];        
+0290:  MOVFF  3E,42
+0294:  MOVFF  3D,41
+0298:  MOVLW  03
+029A:  MOVWF  44
+029C:  MOVLW  E8
+029E:  MOVWF  43
+02A0:  RCALL  0122
+02A2:  MOVFF  02,40
+02A6:  MOVFF  01,3F
+02AA:  MOVFF  02,42
+02AE:  MOVFF  01,41
+02B2:  CLRF   44
+02B4:  MOVLW  0A
+02B6:  MOVWF  43
+02B8:  RCALL  0122
+02BA:  MOVFF  03,40
+02BE:  MOVFF  03,03
+02C2:  MOVF   00,W
+02C4:  MOVFF  FF2,3F
+02C8:  BCF    FF2.7
+02CA:  RCALL  0096
+02CC:  BTFSC  3F.7
+02CE:  BSF    FF2.7
+02D0:  MOVWF  1E
+....................       IF (NGAN4==0XC0) 
+02D2:  MOVF   1E,W
+02D4:  SUBLW  C0
+02D6:  BNZ   02F0
+....................       { 
+....................          NGAN4=0XFF; 
+02D8:  MOVLW  FF
+02DA:  MOVWF  1E
+....................          IF (TRAM4==0XC0) 
+02DC:  MOVF   1D,W
+02DE:  SUBLW  C0
+02E0:  BNZ   02F0
+....................          { 
+....................             TRAM4=0XFF; 
+02E2:  MOVLW  FF
+02E4:  MOVWF  1D
+....................             IF (CHUC4==0XC0)   CHUC4=0XFF; 
+02E6:  MOVF   1C,W
+02E8:  SUBLW  C0
+02EA:  BNZ   02F0
+02EC:  MOVLW  FF
+02EE:  MOVWF  1C
+....................          } 
+....................       } 
+....................       XUAT_4LED_7DOAN_4SO(NGAN4,TRAM4,CHUC4,DONVI4);    
+02F0:  MOVFF  1E,3F
+02F4:  MOVFF  1D,40
+02F8:  MOVFF  1C,41
+02FC:  MOVFF  1B,42
+0300:  BRA    01BC
+.................... } 
+0302:  GOTO   032A (RETURN)
+.................... UNSIGNED INT8 LCDDATA=0;  
+.................... UNSIGNED INT8 LCDCONTROL=0; 
+.................... UNSIGNED INT8 GLCDDATA=0; 
+.................... UNSIGNED INT8 GLCDCONTROL=0;  
+.................... //HAM 701 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON XUAT DU LIEU 4 BYTE RA GLCD VA LCD 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID XUAT_GLCD_LCD() 
+.................... {       
+....................     XUAT_1BYTE(GLCDCONTROL);              
+....................     XUAT_1BYTE(GLCDDATA); 
+....................     XUAT_1BYTE(LCDCONTROL);        
+....................     XUAT_1BYTE(LCDDATA);       
+....................        
+....................     MO_GLCD_LCD; 
+....................     MO_IC_74573_A_THONG_DL();             
+....................     OUTPUT_HIGH(RCK_LCD20X4);      
+....................     OUTPUT_LOW(RCK_LCD20X4); 
+....................     CHOT_IC_74573_A_GOI_DU_LIEU; 
+.................... } 
+.................... //HAM 702 
+.................... VOID XUAT_LCD20X4(UNSIGNED INT8 LCD_SIGNAL,LCD_INS_HTHI) 
+.................... {      
+....................     LCDCONTROL = ~LCD_SIGNAL; 
+....................     LCDDATA    = ~LCD_INS_HTHI;       
+....................     XUAT_GLCD_LCD(); 
+.................... } 
+.................... //HAM 703 
+.................... VOID XUAT_GLCD128X64(UNSIGNED INT8 GLCD_SIGNAL,GLCD_INS_HTHI) 
+.................... {      
+....................     GLCDCONTROL = ~GLCD_SIGNAL; 
+....................     GLCDDATA    = ~GLCD_INS_HTHI;      
+....................     XUAT_GLCD_LCD(); 
+.................... } 
+.................... //HAM 501 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON XUAT 2 BYTE RA DK 1 LED QUET SANG 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID XUAT_8LED_7DOAN_QUET_1(UNSIGNED INT MA,SO_HTHI) 
+.................... {      
+....................       XUAT_1BYTE(~MA);   XUAT_1BYTE(~SO_HTHI); 
+....................        
+....................       MO_8_LED_QUET; 
+....................       MO_IC_74573_B_THONG_DL(); 
+....................        
+....................       OUTPUT_HIGH(RCK_8LEDQUET); OUTPUT_LOW(RCK_8LEDQUET); 
+....................       CHOT_IC_74573_B_GOI_DU_LIEU; 
+.................... } 
+.................... //HAM 502 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON XUAT 2 BYTE RA TAT 8 LED QUET 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID XUAT_8LED_7DOAN_QUET_TAT_LED() 
+.................... { 
+....................    XUAT_8LED_7DOAN_QUET_1(0XFF,0XFF); 
+.................... } 
+.................... //HAM 503 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON HIEN THI LED THEO THU TU 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... CONST UNSIGNED CHAR TTLEDQUET[8]= {0x7F,0xBF,0xDF,0xEF,0xF7,0xFB,0xFD,0xFE}; 
+.................... VOID XUAT_8LED_7DOAN_QUET_2(UNSIGNED INT THUTULED,SO_HTHI) 
+.................... {          
+....................       XUAT_1BYTE(~ (TTLEDQUET[THUTULED]));   XUAT_1BYTE(~SO_HTHI);      
+....................       MO_8_LED_QUET; 
+....................       MO_IC_74573_B_THONG_DL(); 
+....................       OUTPUT_HIGH(RCK_8LEDQUET); OUTPUT_LOW(RCK_8LEDQUET); 
+....................       CHOT_IC_74573_B_GOI_DU_LIEU; 
+.................... } 
+.................... //HAM 504 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON HIEN THI 8 SO TREN 8 LED QUET - CO KIEM TRA 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... UNSIGNED CHAR LED_7DQ[8]={0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF}; 
+.................... UNSIGNED INT8 TT8LED=0; 
+.................... VOID HIEN_THI_8LED_7DOAN_QUET() 
+.................... {      
+....................       FOR(TT8LED=0;TT8LED<8;TT8LED++) 
+....................          IF (LED_7DQ[TT8LED]!=0XFF) 
+....................          {            
+....................             XUAT_8LED_7DOAN_QUET_2(TT8LED, LED_7DQ[TT8LED]); 
+....................             DELAY_US(100); 
+....................             XUAT_8LED_7DOAN_QUET_TAT_LED();            
+....................             } 
+.................... } 
+.................... //HAM 505 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON HIEN THI 8 SO TREN 8 LED QUET - KHONG KIEM TRA 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID HIEN_THI_8LED_7DOAN_QUET_ALL() 
+.................... {      
+....................       FOR(TT8LED=0;TT8LED<8;TT8LED++)          
+....................          {            
+....................             XUAT_8LED_7DOAN_QUET_2(TT8LED, LED_7DQ[TT8LED]); 
+....................             DELAY_US(100); 
+....................             XUAT_8LED_7DOAN_QUET_TAT_LED();            
+....................             } 
+.................... } 
+....................  
+.................... VOID DELAY_QUET_8LED(UNSIGNED INT16 DL) 
+.................... {  
+....................       UNSIGNED INT8 I; 
+....................       FOR (I=0; I<DL;I++) 
+....................       HIEN_THI_8LED_7DOAN_QUET_ALL(); 
+.................... }  
+....................  
+.................... VOID GIAI_MA_GAN_CHO_8LED_QUET_16_XOA(UNSIGNED INT16 X) 
+.................... {      
+....................       LED_7DQ[0]= MA7DOAN [X %10];     
+....................       LED_7DQ[1]= MA7DOAN [X/10%10]; 
+....................       LED_7DQ[2]= MA7DOAN [X/100%10];     
+....................       LED_7DQ[3]= MA7DOAN [X/1000%10]; 
+....................       LED_7DQ[4]= MA7DOAN [X/10000%10]; 
+....................       IF (LED_7DQ[4]==MASO0)  
+....................       { 
+....................             LED_7DQ[4]=0XFF; 
+....................             IF (LED_7DQ[3]==MASO0)  
+....................             { 
+....................                LED_7DQ[3]=0XFF; 
+....................                IF (LED_7DQ[2]==MASO0)  
+....................                { 
+....................                   LED_7DQ[2]=0XFF; 
+....................                   IF (LED_7DQ[1]==MASO0)  
+....................                   { 
+....................                      LED_7DQ[1]=0XFF; 
+....................                   } 
+....................                } 
+....................             } 
+....................       } 
+....................              
+.................... } 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX          
+.................... VOID XUAT_2BYTE(UNSIGNED INT16 BYTE2XUAT) 
+.................... { 
+....................    INT8 SBB; 
+....................    UNSIGNED INT16   XX;   //SHORT  BSERI; 
+....................    #BIT BSERIX  = XX.15 
+....................    XX = BYTE2XUAT; 
+....................    FOR (SBB=0;SBB<16;SBB++) 
+....................       {                                                  
+....................          OUTPUT_BIT(SSDO,BSERIX);     
+....................          OUTPUT_LOW(SSCK);          
+....................          OUTPUT_HIGH(SSCK); 
+....................          XX= XX<<1;          
+....................      } 
+.................... } 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON XUAT RA LED MA TRAN 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID XUAT_MATRANLED(UNSIGNED INT16 MAHANG,UNSIGNED INT16 MACOT1, 
+.................... UNSIGNED INT16 MACOT2,UNSIGNED INT16 MACOT3) 
+.................... {       
+....................       XUAT_2BYTE(MACOT3); 
+....................       XUAT_2BYTE(MACOT2); 
+....................       XUAT_2BYTE(MACOT1); 
+....................       XUAT_2BYTE(MAHANG); 
+....................        
+....................       MO_LED_MATRAN; 
+....................       MO_IC_74573_B_THONG_DL(); 
+....................        
+....................       OUTPUT_HIGH(RCK_MATRANLED); OUTPUT_LOW(RCK_MATRANLED);  
+....................       CHOT_IC_74573_B_GOI_DU_LIEU; 
+.................... } 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //CHUONG TRINH CON XUAT RA LED MA TRAN 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID TAT_MATRANLED() 
+.................... {       
+....................       XUAT_2BYTE(0); 
+....................       XUAT_2BYTE(0); 
+....................       XUAT_2BYTE(0); 
+....................       XUAT_2BYTE(0);            
+....................       OUTPUT_HIGH(RCK_MATRANLED);  
+....................       OUTPUT_LOW(RCK_MATRANLED); 
+.................... } 
+.................... UNSIGNED  INT8 HIEU_CHINH_4BIT_CAO(UNSIGNED INT8 XZY) 
+.................... { 
+....................       INT1  BTG; 
+....................       UNSIGNED INT8   BX;    
+....................       #BIT BIT4  = BX.4 
+....................       #BIT BIT5  = BX.5 
+....................       #BIT BIT6  = BX.6 
+....................       #BIT BIT7  = BX.7 
+....................       BX=XZY; 
+....................       BTG=BIT4;   BIT4=BIT7;  BIT7=BTG; 
+....................       BTG=BIT5;   BIT5=BIT6;  BIT6=BTG;       
+....................       RETURN(BX);   
+.................... } 
+.................... //HAM 601 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... //MODULE DIEU KHIEN RELAY,TRIAC, BUZZER, DONG CO, SIM 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID XUAT_BUZZER_RELAY() 
+.................... {      
+....................    UNSIGNED INT8 RBDC1,RBDC2; 
+....................       RBDC1=RBDC; RBDC2=RBDC>>8;       
+....................       XUAT_1BYTE(RBDC2);       
+....................       XUAT_1BYTE(RBDC1); 
+....................       MO_RELAY_BUZZER_DC; 
+....................       MO_IC_74573_B_THONG_DL(); 
+....................        
+....................       OUTPUT_HIGH(RCK_BUZERELAY);   OUTPUT_LOW(RCK_BUZERELAY); 
+....................       CHOT_IC_74573_B_GOI_DU_LIEU; 
+.................... } 
+.................... //HAM 602 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID BUZZER_ON() 
+.................... {     
+....................       BUZZER=1; 
+....................       XUAT_BUZZER_RELAY();          
+.................... } 
+.................... //HAM 603 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID BUZZER_OFF() 
+.................... {      
+....................       BUZZER=0; 
+....................       XUAT_BUZZER_RELAY(); 
+.................... } 
+.................... //HAM 604 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID RELAY_1_ON() 
+.................... {     
+....................       RELAY_1=1; 
+....................       XUAT_BUZZER_RELAY();          
+.................... } 
+.................... //HAM 603 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID RELAY_1_OFF() 
+.................... {     
+....................       RELAY_1=0; 
+....................       XUAT_BUZZER_RELAY();          
+.................... } 
+.................... //HAM 604 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID RELAY_2_ON() 
+.................... {     
+....................       RELAY_2=1; 
+....................       XUAT_BUZZER_RELAY();          
+.................... } 
+.................... //HAM 607 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID RELAY_2_OFF() 
+.................... {     
+....................       RELAY_2=0; 
+....................       XUAT_BUZZER_RELAY();          
+.................... } 
+.................... //HAM 608 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID RELAY_1_RELAY_2_ON() 
+.................... {     
+....................       RELAY_1=1;  RELAY_2=1; 
+....................       XUAT_BUZZER_RELAY();          
+.................... } 
+.................... //HAM 609 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID RELAY_1_RELAY_2_OFF() 
+.................... {     
+....................       RELAY_1=0;  RELAY_2=0; 
+....................       XUAT_BUZZER_RELAY();          
+.................... } 
+.................... //HAM 610 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID TRIAC_1_ON() 
+.................... {     
+....................       TRIAC_1=1; 
+....................       XUAT_BUZZER_RELAY();          
+.................... } 
+.................... //HAM 611 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID TRIAC_1_OFF() 
+.................... {     
+....................       TRIAC_1=0; 
+....................       XUAT_BUZZER_RELAY();          
+.................... } 
+.................... //HAM 612 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID TRIAC_2_ON() 
+.................... {     
+....................       TRIAC_2=1; 
+....................       XUAT_BUZZER_RELAY();          
+.................... } 
+.................... //HAM 613 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+.................... VOID TRIAC_2_OFF() 
+.................... {     
+....................       TRIAC_2=0; 
+....................       XUAT_BUZZER_RELAY();          
+.................... } 
+.................... //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+....................  
+....................  
+....................  
+.................... FLOAT KCSA, KCSB; 
+.................... UNSIGNED INT8 I,GT_TRAN,K; 
+....................  
+.................... #int_timer1 
+.................... void interrupt_timer1() 
+.................... { 
+....................    GT_TRAN++; 
+*
+00C0:  INCF   35,F
+.................... } 
+....................  
+00C2:  BCF    F9E.0
+00C4:  GOTO   0054
+.................... VOID GIAI_MA_HIENTHI_4LED(FLOAT TAM) 
+.................... { 
+....................    UNSIGNED INT16 X; 
+....................    X=(UNSIGNED INT16) TAM; 
+*
+0306:  MOVFF  3A,40
+030A:  MOVFF  39,3F
+030E:  MOVFF  38,3E
+0312:  MOVFF  37,3D
+0316:  BRA    00E8
+0318:  MOVFF  02,3C
+031C:  MOVFF  01,3B
+....................    XUAT_4LED_7DOAN_GIAIMA_XOA_SO0(X); 
+0320:  MOVFF  3C,3E
+0324:  MOVFF  3B,3D
+0328:  BRA    01E8
+.................... } 
+032A:  RETLW  00
+....................  
+.................... VOID TAO_XUNG_TRIGGER() 
+.................... { 
+....................    DELAY_MS(5); 
+*
+0388:  MOVLW  05
+038A:  MOVWF  38
+038C:  RCALL  032C
+....................    OUTPUT_HIGH(TRIGGER); 
+038E:  BCF    F96.2
+0390:  BSF    F8D.2
+....................    DELAY_MS(1); 
+0392:  MOVLW  01
+0394:  MOVWF  38
+0396:  RCALL  032C
+....................    OUTPUT_LOW(TRIGGER); 
+0398:  BCF    F96.2
+039A:  BCF    F8D.2
+....................     
+....................    SET_TIMER1(0); 
+039C:  CLRF   FCF
+039E:  CLRF   FCE
+....................    WHILE(!(INPUT(ECHO))); 
+03A0:  BSF    F96.1
+03A2:  BTFSS  F84.1
+03A4:  BRA    03A0
+....................    SETUP_TIMER_1(T1_INTERNAL); 
+03A6:  MOVLW  85
+03A8:  MOVWF  FCD
+....................     
+....................    WHILE(INPUT(ECHO)); 
+03AA:  BSF    F96.1
+03AC:  BTFSC  F84.1
+03AE:  BRA    03AA
+....................    KCSA=GET_TIMER1(); 
+03B0:  MOVF   FCE,W
+03B2:  MOVFF  FCF,03
+03B6:  MOVWF  37
+03B8:  MOVFF  FCF,38
+03BC:  RCALL  0352
+03BE:  MOVFF  03,2F
+03C2:  MOVFF  02,2E
+03C6:  MOVFF  01,2D
+03CA:  MOVFF  00,2C
+....................    SETUP_TIMER_1(T1_DISABLED); 
+03CE:  CLRF   FCD
+.................... } 
+03D0:  GOTO   0932 (RETURN)
+....................  
+.................... VOID MAIN() 
+.................... { 
+*
+08C8:  CLRF   FF8
+08CA:  BCF    FD0.7
+08CC:  BSF    07.7
+08CE:  CLRF   FEA
+08D0:  CLRF   FE9
+08D2:  CLRF   18
+08D4:  CLRF   1F
+08D6:  CLRF   20
+08D8:  CLRF   21
+08DA:  CLRF   22
+08DC:  CLRF   2B
+08DE:  MOVF   FC1,W
+08E0:  ANDLW  C0
+08E2:  IORLW  0F
+08E4:  MOVWF  FC1
+08E6:  MOVLW  07
+08E8:  MOVWF  FB4
+08EA:  MOVLW  FF
+08EC:  MOVWF  23
+08EE:  MOVWF  24
+08F0:  MOVWF  25
+08F2:  MOVWF  26
+08F4:  MOVWF  27
+08F6:  MOVWF  28
+08F8:  MOVWF  29
+08FA:  MOVWF  2A
+....................    SET_UP_PORT_IC_CHOT(); 
+08FC:  GOTO   00C8
+....................    SETUP_TIMER_1(T1_DISABLED); 
+0900:  CLRF   FCD
+....................    ENABLE_INTERRUPTS(GLOBAL); 
+0902:  MOVLW  C0
+0904:  IORWF  FF2,F
+....................    ENABLE_INTERRUPTS(INT_TIMER1); 
+0906:  BSF    F9D.0
+....................    K=1; 
+0908:  MOVLW  01
+090A:  MOVWF  36
+....................    GIAI_MA_HIENTHI_4LED(KCSB); 
+090C:  MOVFF  33,3A
+0910:  MOVFF  32,39
+0914:  MOVFF  31,38
+0918:  MOVFF  30,37
+091C:  RCALL  0306
+....................    WHILE(TRUE) 
+....................    { 
+....................       KCSB=0; 
+091E:  CLRF   33
+0920:  CLRF   32
+0922:  CLRF   31
+0924:  CLRF   30
+....................       FOR(I=0;I<K;I++) 
+0926:  CLRF   34
+0928:  MOVF   36,W
+092A:  SUBWF  34,W
+092C:  BC    09C6
+....................       { 
+....................          GT_TRAN=0; 
+092E:  CLRF   35
+....................          TAO_XUNG_TRIGGER(); 
+0930:  BRA    0388
+....................          KCSB=KCSB + KCSA + GT_TRAN*65536; 
+0932:  BCF    FD8.1
+0934:  MOVFF  33,3E
+0938:  MOVFF  32,3D
+093C:  MOVFF  31,3C
+0940:  MOVFF  30,3B
+0944:  MOVFF  2F,42
+0948:  MOVFF  2E,41
+094C:  MOVFF  2D,40
+0950:  MOVFF  2C,3F
+0954:  RCALL  03D4
+0956:  MOVFF  00,37
+095A:  MOVFF  01,38
+095E:  MOVFF  02,39
+0962:  MOVFF  03,3A
+0966:  CLRF   3E
+0968:  CLRF   3D
+096A:  CLRF   3C
+096C:  MOVFF  35,3B
+0970:  CLRF   42
+0972:  MOVLW  01
+0974:  MOVWF  41
+0976:  CLRF   40
+0978:  CLRF   3F
+097A:  BRA    063E
+097C:  MOVFF  03,3E
+0980:  MOVFF  02,3D
+0984:  MOVFF  01,3C
+0988:  MOVFF  00,3B
+098C:  BRA    0694
+098E:  BCF    FD8.1
+0990:  MOVFF  3A,3E
+0994:  MOVFF  39,3D
+0998:  MOVFF  38,3C
+099C:  MOVFF  37,3B
+09A0:  MOVFF  03,42
+09A4:  MOVFF  02,41
+09A8:  MOVFF  01,40
+09AC:  MOVFF  00,3F
+09B0:  RCALL  03D4
+09B2:  MOVFF  03,33
+09B6:  MOVFF  02,32
+09BA:  MOVFF  01,31
+09BE:  MOVFF  00,30
+....................       } 
+09C2:  INCF   34,F
+09C4:  BRA    0928
+....................       KCSB=KCSB/K; 
+09C6:  CLRF   38
+09C8:  MOVFF  36,37
+09CC:  RCALL  0352
+09CE:  MOVFF  33,3A
+09D2:  MOVFF  32,39
+09D6:  MOVFF  31,38
+09DA:  MOVFF  30,37
+09DE:  MOVFF  03,3E
+09E2:  MOVFF  02,3D
+09E6:  MOVFF  01,3C
+09EA:  MOVFF  00,3B
+09EE:  RCALL  06CA
+09F0:  MOVFF  03,33
+09F4:  MOVFF  02,32
+09F8:  MOVFF  01,31
+09FC:  MOVFF  00,30
+....................       KCSB=KCSB/5; 
+0A00:  MOVFF  33,3A
+0A04:  MOVFF  32,39
+0A08:  MOVFF  31,38
+0A0C:  MOVFF  30,37
+0A10:  CLRF   3E
+0A12:  CLRF   3D
+0A14:  MOVLW  20
+0A16:  MOVWF  3C
+0A18:  MOVLW  81
+0A1A:  MOVWF  3B
+0A1C:  RCALL  06CA
+0A1E:  MOVFF  03,33
+0A22:  MOVFF  02,32
+0A26:  MOVFF  01,31
+0A2A:  MOVFF  00,30
+....................       KCSB=(KCSB/58); 
+0A2E:  MOVFF  33,3A
+0A32:  MOVFF  32,39
+0A36:  MOVFF  31,38
+0A3A:  MOVFF  30,37
+0A3E:  CLRF   3E
+0A40:  CLRF   3D
+0A42:  MOVLW  68
+0A44:  MOVWF  3C
+0A46:  MOVLW  84
+0A48:  MOVWF  3B
+0A4A:  RCALL  06CA
+0A4C:  MOVFF  03,33
+0A50:  MOVFF  02,32
+0A54:  MOVFF  01,31
+0A58:  MOVFF  00,30
+....................       IF(KCSB<450) 
+0A5C:  MOVFF  33,3A
+0A60:  MOVFF  32,39
+0A64:  MOVFF  31,38
+0A68:  MOVFF  30,37
+0A6C:  CLRF   3E
+0A6E:  CLRF   3D
+0A70:  MOVLW  61
+0A72:  MOVWF  3C
+0A74:  MOVLW  87
+0A76:  MOVWF  3B
+0A78:  BRA    0824
+0A7A:  BNC   0A9A
+....................       { 
+....................          GIAI_MA_HIENTHI_4LED(KCSB); 
+0A7C:  MOVFF  33,3A
+0A80:  MOVFF  32,39
+0A84:  MOVFF  31,38
+0A88:  MOVFF  30,37
+0A8C:  RCALL  0306
+....................          XUAT_32LED_DON_4BYTE(0,0,0,GT_TRAN); 
+0A8E:  CLRF   37
+0A90:  CLRF   38
+0A92:  CLRF   39
+0A94:  MOVFF  35,3A
+0A98:  BRA    089C
+....................       } 
+....................       DELAY_MS(500); 
+0A9A:  MOVLW  02
+0A9C:  MOVWF  37
+0A9E:  MOVLW  FA
+0AA0:  MOVWF  38
+0AA2:  RCALL  032C
+0AA4:  DECFSZ 37,F
+0AA6:  BRA    0A9E
+....................    } 
+0AA8:  BRA    091E
+.................... } 
+0AAA:  SLEEP 
+
+Configuration Fuses:
+   Word  1: CC27   IESO FCMEN HS PLL12 CPUDIV1 USBDIV
+   Word  2: 1E3E   BROWNOUT NOWDT BORV20 PUT WDT32768 VREGEN
+   Word  3: 8700   PBADEN CCP2C1 MCLR LPT1OSC
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST NOICPRT
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

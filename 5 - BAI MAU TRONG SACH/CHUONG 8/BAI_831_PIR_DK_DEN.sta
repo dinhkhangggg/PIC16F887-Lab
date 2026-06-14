@@ -1,0 +1,50 @@
+
+ROM used: 276 (1%)
+          276 (1%) including unused fragments
+
+          0 Average locations per line
+          1 Average locations per statement
+
+RAM used: 28 (1%) at main() level
+          33 (2%) worst case
+
+Stack used: 4 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   29    13   5  BAI_831_PIR_DK_DEN.c
+  707   247  95  TV_PICKIT2_SHIFT_1.C
+  451     0   0  C:\Program Files (x86)\PICC\devices\18F4550.H
+----- -----
+ 1187   260 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     42   8   3   271  4.3  XUAT_1BYTE
+0     32   6   0   152  1.8  SET_UP_PORT_IC_CHOT
+0     48   9   0   119  1.7  MO_IC_74573_B_THONG_DL
+0     38   7   2   226  2.8  XUAT_BUZZER_RELAY
+0      8   1   0    29  1.2  TRIAC_2_ON
+0      8   1   0    30  1.0  TRIAC_2_OFF
+0     34   6   1   186  3.9  KIEMTRA_PIR_MO_DEN
+0     62  11   0    57  1.8  MAIN
+
+Program metrics:
+    Functions               8
+    Statements              260
+    Comments                281
+    Volume (V)              1722
+    Difficilty (D)          19.5
+    Effort to implement (E) 33529
+    Time to implement (T)   31 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   3
+    Maintainability (MI)    99
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   272  32492  
+
+
+

@@ -1,0 +1,55 @@
+
+ROM used: 910 (3%)
+          910 (3%) including unused fragments
+
+          1 Average locations per line
+          3 Average locations per statement
+
+RAM used: 28 (1%) at main() level
+          36 (2%) worst case
+
+Stack used: 3 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   20    11   4  BAI_841_DAC_PCF8591_UP.c
+  707   247  91  TV_PICKIT2_SHIFT_1.C
+  451     0   0  C:\Program Files (x86)\PICC\devices\18F4550.H
+   35    14   5  TV_PICKIT2_SHIFT_PCF8591_I2C.C
+----- -----
+ 1213   272 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     72   4   1             @I2C_WRITE_1
+0     40   2   1             @delay_ms1
+0     32   2   0             @const106
+0     42   2   3   271  4.3  XUAT_1BYTE
+0     44   2   4   231  2.3  XUAT_32LED_DON_4BYTE
+0     32   2   0   152  1.8  SET_UP_PORT_IC_CHOT
+0     46   3   0   119  1.7  MO_IC_74573_A_THONG_DL
+0     44   2   4   231  2.3  XUAT_4LED_7DOAN_4SO
+0    286  16   4   465  4.8  XUAT_4LED_7DOAN_GIAIMA_XOA_SO0
+0     66   4   5             @DIV1616
+0     90   5   1    92  1.3  PCF8591_XUAT_DAC
+0    112   6   1   240  4.5  MAIN
+
+Program metrics:
+    Functions               8
+    Statements              272
+    Comments                281
+    Volume (V)              2857
+    Difficilty (D)          22.5
+    Effort to implement (E) 64310
+    Time to implement (T)   1 hours, 0 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   5
+    Maintainability (MI)    95
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   906  31858  
+
+
+

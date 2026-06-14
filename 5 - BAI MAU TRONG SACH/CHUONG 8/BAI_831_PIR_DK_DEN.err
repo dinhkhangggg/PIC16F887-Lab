@@ -1,0 +1,3 @@
+>>> Warning 202 "BAI_831_PIR_DK_DEN.c" Line 3(15,16): Variable never used:   I
+      Memory usage:   ROM=1%      RAM=1% - 2%
+      0 Errors,  1 Warnings.

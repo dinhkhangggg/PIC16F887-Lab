@@ -1,0 +1,24 @@
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 92(19,20): Undefined identifier  -- LCD_COMMAND
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 93(15,16): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 93(48,49): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 94(15,16): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 95(15,16): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 95(48,49): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 96(15,16): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 97(15,16): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 97(48,49): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 98(19,20): Undefined identifier  -- LCD_COMMAND
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 99(15,16): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 99(48,49): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 100(15,16): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 101(15,16): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 101(48,49): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 102(15,16): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 103(15,16): Undefined identifier  -- LCD_DATA
+*** Error 12 "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_I2C.c" Line 103(48,49): Undefined identifier  -- LCD_DATA
+*** Error 12 "BAI_803_I2C_RT_LCD_3KEY.c" Line 8(12,13): Undefined identifier  -- LCD_COMMAND
+*** Error 12 "BAI_803_I2C_RT_LCD_3KEY.c" Line 8(28,29): Undefined identifier  -- LCD_DATA
+*** Error 12 "BAI_803_I2C_RT_LCD_3KEY.c" Line 122(17,18): Undefined identifier  -- SETUP_LCD
+*** Error 12 "BAI_803_I2C_RT_LCD_3KEY.c" Line 123(19,20): Undefined identifier  -- LCD_COMMAND
+*** Error 12 "BAI_803_I2C_RT_LCD_3KEY.c" Line 124(16,17): Undefined identifier  -- LCD_DATA
+      23 Errors,  0 Warnings.

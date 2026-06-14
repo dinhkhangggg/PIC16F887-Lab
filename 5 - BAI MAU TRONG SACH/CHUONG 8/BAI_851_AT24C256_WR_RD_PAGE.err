@@ -1,0 +1,18 @@
+*** Error 24 "C:\Program Files (x86)\PICC\devices\18F4550.H" Line 2(9,19): Unknown device type    -- Try PCH
+      1 Errors,  0 Warnings.
+*** Error 18 "BAI_851_AT24C256_WR_RD_PAGE.c" Line 2(9,42): File can not be opened
+    Not in "C:\Program Files (x86)\PICC\devices\TV_PICKIT2_SHIFT_AT24C256_I2C.C"
+    Not in "C:\Program Files (x86)\PICC\drivers\TV_PICKIT2_SHIFT_AT24C256_I2C.C"
+    Not in local "C:\Users\HanQuoc\Downloads\TT_VI_DIEU_KHIEN\THU VIEN - KIT NHO\TV_PICKIT2_SHIFT_AT24C256_I2C.C"
+*** Error 12 "BAI_851_AT24C256_WR_RD_PAGE.c" Line 9(7,8): Undefined identifier  -- UF
+*** Error 12 "BAI_851_AT24C256_WR_RD_PAGE.c" Line 11(11,17): Undefined identifier   ADDR_L
+*** Error 12 "BAI_851_AT24C256_WR_RD_PAGE.c" Line 14(22,23): Undefined identifier  -- KHOI_TAO_GHI_24XXX
+*** Error 76 "BAI_851_AT24C256_WR_RD_PAGE.c" Line 15(20,21): Expect ;
+*** Error 12 "BAI_851_AT24C256_WR_RD_PAGE.c" Line 19(27,28): Undefined identifier  -- XUAT_32LED_DON_4BYTE
+*** Error 12 "BAI_851_AT24C256_WR_RD_PAGE.c" Line 34(22,23): Undefined identifier  -- KHOI_TAO_DOC_24XXX
+*** Error 12 "BAI_851_AT24C256_WR_RD_PAGE.c" Line 38(37,38): Undefined identifier  -- XUAT_4LED_7DOAN_GIAIMA_XOA_SOO
+*** Error 12 "BAI_851_AT24C256_WR_RD_PAGE.c" Line 39(27,28): Undefined identifier  -- XUAT_32LED_DON_4BYTE
+*** Error 12 "BAI_851_AT24C256_WR_RD_PAGE.c" Line 44(34,35): Undefined identifier  -- XUAT_4LED_7DOAN_GIAIMA_XOA_SOO
+*** Error 12 "BAI_851_AT24C256_WR_RD_PAGE.c" Line 45(24,25): Undefined identifier  -- XUAT_32LED_DON_4BYTE
+*** Error 12 "BAI_851_AT24C256_WR_RD_PAGE.c" Line 51(18,19): Undefined identifier  -- RESET_24XXX
+      12 Errors,  0 Warnings.

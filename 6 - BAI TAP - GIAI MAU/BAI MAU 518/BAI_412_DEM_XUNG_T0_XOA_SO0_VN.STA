@@ -1,0 +1,62 @@
+
+ROM used:   906/32768 (3%)
+            906/32768 (3%) including unused fragments
+
+            0.5 Average locations per line
+            2.6 Average locations per statement
+
+RAM used:   35/2048 (2%) at main() level
+            41/2048 (2%) worst case
+
+Stack used: 5 worst case (5 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  107    57  16  BAI_412_DEM_XUNG_T0_XOA_SO0_VN.c
+  703   244  69  TV_PICKIT2_SHIFT_1.c
+  837     0   0  C:\Program Files\PICC\Devices\18F4550.H
+   60    51  14  tv_pickit2_shift_key4x4_138.c
+----- -----
+ 1707   352 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     40   2    1             @delay_ms1
+0     32   2    0             @const686
+0     42   2    3   271  4.3  XUAT_1BYTE
+0     30   2    0   152  1.8  SET_UP_PORT_IC_CHOT
+0     46   3    0   119  1.7  MO_IC_74573_B_THONG_DL
+0     44   2    3   172  2.7  XUAT_8LED_7DOAN_QUET_1
+0     10   1    0    25  1.2  XUAT_8LED_7DOAN_QUET_TAT_LED
+0     24   1    0             @const753
+0     60   3    3   190  3.2  XUAT_8LED_7DOAN_QUET_2
+0     74   4    1   178  4.9  HIEN_THI_8LED_7DOAN_QUET
+0     20   1    0   144  2.5  @const801
+0    122   7    4   627  8.1  KEY_NHAN
+0     76   4    2   309  4.7  @MUL88
+0     46   3    0   197  4.4  KEY_4X4_DW
+0     68   4    1   166  4.0  giai_ma_gan_cho_8led_quet
+0     40   2    3             @DIV88
+0    128   7    1   536  5.7  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               13
+    Statements              352
+    Comments                338
+    Volume (V)              5225
+    Difficulty (D)          48.8
+    Effort to implement (E) 254786
+    Time to implement (T)   3 hours, 56 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   21
+    Maintainability (MI)    136
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   902  31862  
+
+
+

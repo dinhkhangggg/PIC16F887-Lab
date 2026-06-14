@@ -1,0 +1,33 @@
+ÀÄBAI_811_PCF8591_4LED_LM35A
+   ÀÄMAIN  0/148  Ram=0
+      ÃÄ??0??
+      ÃÄSET_UP_PORT_IC_CHOT  0/32  Ram=0
+      ÃÄPCF8591_XUAT_DAC  0/90  Ram=1
+      ³  ÃÄ@I2C_WRITE_1  0/72  Ram=1
+      ³  ÃÄ@I2C_WRITE_1  0/72  Ram=1
+      ³  ÀÄ@I2C_WRITE_1  0/72  Ram=1
+      ÃÄPCF8591_CHONKENH  0/84  Ram=1
+      ³  ÃÄ@I2C_WRITE_1  0/72  Ram=1
+      ³  ÀÄ@I2C_WRITE_1  0/72  Ram=1
+      ÃÄPCF8591_DOC_ADC  0/90  Ram=1
+      ³  ÃÄ@I2C_WRITE_1  0/72  Ram=1
+      ³  ÀÄ@I2C_READ_1  0/74  Ram=3
+      ÃÄ@DIV1616  0/66  Ram=5
+      ÀÄXUAT_4LED_7DOAN_GIAIMA_XOA_SO0  0/286  Ram=4
+         ÃÄ@DIV1616  0/66  Ram=5
+         ÃÄ@const106  0/32  Ram=0
+         ÃÄ@DIV1616  0/66  Ram=5
+         ÃÄ@DIV1616  0/66  Ram=5
+         ÃÄ@const106  0/32  Ram=0
+         ÃÄ@DIV1616  0/66  Ram=5
+         ÃÄ@DIV1616  0/66  Ram=5
+         ÃÄ@const106  0/32  Ram=0
+         ÃÄ@DIV1616  0/66  Ram=5
+         ÃÄ@DIV1616  0/66  Ram=5
+         ÃÄ@const106  0/32  Ram=0
+         ÀÄXUAT_4LED_7DOAN_4SO  0/44  Ram=4
+            ÃÄXUAT_1BYTE  0/42  Ram=3
+            ÃÄXUAT_1BYTE  0/42  Ram=3
+            ÃÄXUAT_1BYTE  0/42  Ram=3
+            ÃÄXUAT_1BYTE  0/42  Ram=3
+            ÀÄMO_IC_74573_A_THONG_DL  0/48  Ram=0

@@ -1,0 +1,58 @@
+
+ROM used: 1260 (4%)
+          1260 (4%) including unused fragments
+
+          1 Average locations per line
+          5 Average locations per statement
+
+RAM used: 34 (2%) at main() level
+          45 (2%) worst case
+
+Stack used: 4 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   41    24   9  BAI_702_LM35A_BUZZ.c
+  707   247  91  TV_PICKIT2_SHIFT_1.c
+  451     0   0  C:\PROGRA~1\PICC\devices\18F4550.H
+----- -----
+ 1199   271 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     40   2   1             @delay_ms1
+0     32   1   0             @const106
+0     42   2   3   271  4.3  XUAT_1BYTE
+0     32   1   0   152  1.8  SET_UP_PORT_IC_CHOT
+0     48   2   0   119  1.7  MO_IC_74573_A_THONG_DL
+0     48   2   0   119  1.7  MO_IC_74573_B_THONG_DL
+0     44   2   4   231  2.3  XUAT_4LED_7DOAN_4SO
+0     66   3   5             @DIV1616
+0     38   2   2   226  2.8  XUAT_BUZZER_RELAY
+0      8   0   0    29  1.2  BUZZER_ON
+0      8   0   0    29  1.2  BUZZER_OFF
+0     42   2   1   193  4.4  SO_SANH_DK_BUZZER
+0    346  14   3   525  6.5  MAIN
+0     56   2   2             @ITOF
+0    348  14  14             @DIVFF
+0     58   2   4             @SFTOI
+
+Program metrics:
+    Functions               10
+    Statements              271
+    Comments                281
+    Volume (V)              3089
+    Difficilty (D)          27.8
+    Effort to implement (E) 85999
+    Time to implement (T)   1 hours, 20 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   4
+    Maintainability (MI)    134
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE  1256  31508  
+
+
+

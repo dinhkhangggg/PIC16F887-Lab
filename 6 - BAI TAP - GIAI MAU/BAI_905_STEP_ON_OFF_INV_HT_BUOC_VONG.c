@@ -1,0 +1,162 @@
+#INCLUDE <TV_PICKIT2_SHIFT_1.C>
+#INCLUDE <TV_PICKIT2_SHIFT_STEP_MOTOR.C>
+#INCLUDE <TV_PICKIT2_SHIFT_LCD.c>
+#INCLUDE <TV_PICKIT2_SHIFT_GLCD128X64.C>
+#INCLUDE <GRAPHICS.C>
+UNSIGNED INT1   TTCT=0;
+UNSIGNED INT16  SO_BUOC=0,SO_VONG=0,TAM=0,BDN;
+UNSIGNED INT16 GIA_TRI[10];
+VOID GIAI_MA()
+{
+   LED_7DQ[0]=MA7DOAN[SO_BUOC%10];
+   LED_7DQ[1]=MA7DOAN[SO_BUOC/10%10];
+   LED_7DQ[2]=MA7DOAN[SO_BUOC/100%10];
+   LED_7DQ[3]=MA7DOAN[SO_BUOC/1000%10];
+   LED_7DQ[7]=MA7DOAN[SO_VONG/100%10];
+   LED_7DQ[6]=MA7DOAN[SO_VONG/10%10];
+   LED_7DQ[5]=MA7DOAN[SO_VONG%10];
+   HIEN_THI_8LED_7DOAN_QUET_ALL();
+   
+   GIA_TRI[0]=(SO_BUOC%10) +0X30;
+   GIA_TRI[1]=(SO_BUOC/10%10) +0X30;
+   GIA_TRI[2]=(SO_BUOC/100%10) +0X30;
+   GIA_TRI[3]=(SO_BUOC/1000) +0X30; // SO CUOI CUNG KHONG CAN %10
+   
+   GIA_TRI[4]=(SO_VONG%10) +0X30;
+   GIA_TRI[5]=(SO_VONG/10%10) +0X30;
+   GIA_TRI[6]=(SO_VONG/100%10) +0X30;
+   GIA_TRI[7]=(SO_VONG/1000) +0X30;
+}
+VOID HIEN_THI()
+{
+   LCD_GOTO_XY(0,14);
+   LCD_DATA(GIA_TRI[3]);
+   LCD_DATA(GIA_TRI[2]);
+   LCD_DATA(GIA_TRI[1]);
+   LCD_DATA(GIA_TRI[0]);
+   
+   LCD_GOTO_XY(1,14);
+   LCD_DATA(GIA_TRI[7]);
+   LCD_DATA(GIA_TRI[6]);
+   LCD_DATA(GIA_TRI[5]);
+   LCD_DATA(GIA_TRI[4]);
+   
+   GLCD_COMMAND(GLCD_ADDR_LINE2);
+   GLCD_DATA(GIA_TRI[3]);
+   GLCD_DATA(GIA_TRI[2]);
+   GLCD_DATA(GIA_TRI[1]);
+   GLCD_DATA(GIA_TRI[0]);
+   
+   GLCD_COMMAND(GLCD_ADDR_LINE4);
+   GLCD_DATA(GIA_TRI[7]);
+   GLCD_DATA(GIA_TRI[6]);
+   GLCD_DATA(GIA_TRI[5]);
+   GLCD_DATA(GIA_TRI[4]);
+}
+VOID PHIM_INV()
+{
+   IF (!INPUT(INV))
+   {
+      DELAY_MS(20);
+      {
+         IF(!INPUT(INV))
+         {
+            STEPMOTOR_TN=~STEPMOTOR_TN;
+            SO_BUOC=0;
+            SO_VONG=0;
+//!            DO
+//!            {
+//!               MOTOR_STEP_RUN_FS();
+//!               DELAY_MS(STEPMOTOR_DELAY);
+//!            }
+            WHILE (!INPUT(INV));
+         }
+      }
+   }
+}
+#INT_TIMER1
+VOID INTERRUPT_TIMER1()
+{
+   BDN++;SET_TIMER1(64911);
+   
+}
+
+VOID PHIM_ON()
+{
+   IF(!INPUT(ON))
+   {  
+      DELAY_MS(20);
+      IF(!INPUT(ON))
+      {
+         TTCT=1;
+         WHILE(!INPUT(ON)); //CHO NHA PHIM
+      }
+   }
+}
+VOID PHIM_OFF()
+{
+   IF(!INPUT(OFF))
+   {  
+      DELAY_MS(20);
+      IF(!INPUT(OFF))
+      {
+         TTCT=0;
+         WHILE(!INPUT(OFF)); //CHO NHA PHIM
+      }
+   }
+}
+VOID MAIN()
+{
+   SET_UP_PORT_IC_CHOT();
+   STEPMOTOR_DELAY=5;
+   STEPMOTOR_ONOFF=1; //DE KHOI CANH BAO
+   
+   SETUP_TIMER_1(T1_INTERNAL | T1_DIV_BY_8);
+   SET_TIMER1(64911);
+   ENABLE_INTERRUPTS(GLOBAL);
+   ENABLE_INTERRUPTS(INT_TIMER1);
+   
+   SETUP_LCD();
+   LCD_GOTO_XY(0,0);
+   LCD_DATA("SO BUOC:");
+   LCD_GOTO_XY(1,0);
+   LCD_DATA("SO VONG:");
+   
+   
+   SETUP_GLCD(GLCD_TEXT_MODE);
+   GLCD_COMMAND(GLCD_ADDR_LINE1);
+   GLCD_DATA("SO BUOC:");
+   GLCD_COMMAND(GLCD_ADDR_LINE3);
+   GLCD_DATA("SO VONG:");
+   WHILE(TRUE)
+   {
+      PHIM_ON();
+      PHIM_OFF();
+      IF(BDN<20)
+      {
+         
+      }
+      ELSE
+      {
+         BDN=0;
+         IF(TTCT==1)
+         {
+            MOTOR_STEP_RUN_FS();
+            SO_BUOC++;
+            TAM++;
+            IF(TAM==200)
+            {
+               SO_VONG++;
+               TAM=0;
+            }
+            PHIM_INV();
+         }
+         IF(TTCT==0)
+         {
+         }
+      }
+      GIAI_MA();
+      HIEN_THI();
+   }
+   
+}

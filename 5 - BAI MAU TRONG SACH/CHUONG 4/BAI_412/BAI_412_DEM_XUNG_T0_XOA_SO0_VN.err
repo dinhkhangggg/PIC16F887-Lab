@@ -1,0 +1,10 @@
+*** Error 18 "BAI_412_DEM_XUNG_T0_XOA_SO0_VN.c" Line 1(9,31): File can not be opened
+    Not in "C:\Program Files\PICC\Devices\TV_PICKIT2_SHIFT_1.c"
+    Not in "C:\Program Files\PICC\Drivers\TV_PICKIT2_SHIFT_1.c"
+    Not in local "TV_PICKIT2_SHIFT_1.c"
+    Not in local "X:\TT - VDK - 17-18\TT - VDK - HK 2 - 17-18\BAI TAP MAU\CHUONG 4\BAI_412\TV_PICKIT2_SHIFT_1.c"
+    Not in last "TV_PICKIT2_SHIFT_1.c"
+    Not in project "X:\TT - VDK - 17-18\TT - VDK - HK 2 - 17-18\BAI TAP MAU\CHUONG 4\BAI_412\TV_PICKIT2_SHIFT_1.c"
+*** Error 128 "BAI_412_DEM_XUNG_T0_XOA_SO0_VN.c" Line 1(9,16): A #DEVICE required before this line
+      2 Errors,  0 Warnings.
+Build Failed.

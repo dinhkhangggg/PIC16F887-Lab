@@ -1,0 +1,49 @@
+
+ROM used: 594 (2%)
+          594 (2%) including unused fragments
+
+          0 Average locations per line
+          2 Average locations per statement
+
+RAM used: 29 (1%) at main() level
+          34 (2%) worst case
+
+Stack used: 2 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   37    20   7  BAI_503_HIENTHI_8SO_CACH2.c
+  707   247  93  TV_PICKIT2_SHIFT_1.C
+  451     0   0  C:\Program Files (x86)\PICC\Devices\18F4550.H
+----- -----
+ 1195   267 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     38   3   1             @delay_ms1
+0     42   4   3   271  4.3  XUAT_1BYTE
+0     32   3   0   152  1.8  SET_UP_PORT_IC_CHOT
+0     48   4   0   119  1.7  MO_IC_74573_B_THONG_DL
+0     24   2   0             @const172
+0     58   5   3   190  3.2  XUAT_8LED_7DOAN_QUET_2
+0    348  29   1   530  2.9  MAIN
+
+Program metrics:
+    Functions               5
+    Statements              267
+    Comments                289
+    Volume (V)              1806
+    Difficilty (D)          13.7
+    Effort to implement (E) 24784
+    Time to implement (T)   23 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   1
+    Maintainability (MI)    40
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   590  32174  
+
+
+

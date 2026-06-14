@@ -1,0 +1,140 @@
+CCS PCM C Compiler, Version 4.104, 5967               20-Thg3-18 09:45
+
+               Filename: \\Mac\DATA\TT - VDK - 17-18\TT - VDK - HK 2 - 17-18\BAI TAP MAU\CHUONG 5\LED DON SANG DAN 8 LED.lst
+
+               ROM used: 87 words (1%)
+                         Largest free fragment is 2048
+               RAM used: 8 (2%) at main() level
+                         9 (2%) worst case
+               Stack:    1 locations
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   018
+0003:  NOP
+.................... //KHAI BAO THU VIEN 
+.................... #INCLUDE <16F887.H> 
+.................... //////// Standard Header file for the PIC16F887 device //////////////// 
+.................... #device PIC16F887 
+.................... #list 
+....................  
+.................... #FUSES NOWDT, PUT, HS, NOPROTECT, NOLVP 
+.................... #USE DELAY(CLOCK = 20M) 
+0004:  MOVLW  23
+0005:  MOVWF  04
+0006:  BCF    03.7
+0007:  MOVF   00,W
+0008:  BTFSC  03.2
+0009:  GOTO   017
+000A:  MOVLW  06
+000B:  MOVWF  78
+000C:  CLRF   77
+000D:  DECFSZ 77,F
+000E:  GOTO   00D
+000F:  DECFSZ 78,F
+0010:  GOTO   00C
+0011:  MOVLW  7B
+0012:  MOVWF  77
+0013:  DECFSZ 77,F
+0014:  GOTO   013
+0015:  DECFSZ 00,F
+0016:  GOTO   00A
+0017:  RETURN
+....................  
+.................... //KHAI BAO BIEN 
+.................... UNSIGNED INT8 Y,I; 
+....................  
+....................  
+.................... //VIET HAM CHINH 
+.................... VOID MAIN() 
+.................... { 
+0018:  CLRF   04
+0019:  BCF    03.7
+001A:  MOVLW  1F
+001B:  ANDWF  03,F
+001C:  BSF    03.5
+001D:  BSF    03.6
+001E:  MOVF   09,W
+001F:  ANDLW  C0
+0020:  MOVWF  09
+0021:  BCF    03.6
+0022:  BCF    1F.4
+0023:  BCF    1F.5
+0024:  MOVLW  00
+0025:  BSF    03.6
+0026:  MOVWF  08
+0027:  BCF    03.5
+0028:  CLRF   07
+0029:  CLRF   08
+002A:  CLRF   09
+....................    //THIET LAP PORT 
+....................    SET_TRIS_D(0X00);    //DOC DE 
+002B:  MOVLW  00
+002C:  BSF    03.5
+002D:  BCF    03.6
+002E:  MOVWF  08
+....................     
+....................    //KHOI TAO BAN DAU 
+....................    Y = 0; 
+002F:  BCF    03.5
+0030:  CLRF   20
+....................     
+....................    //VONG LAP TUAN HOAN 
+....................    WHILE(TRUE) 
+....................    { 
+....................       Y = 0; 
+0031:  CLRF   20
+....................       OUTPUT_D(Y); 
+0032:  BSF    03.5
+0033:  CLRF   08
+0034:  BCF    03.5
+0035:  MOVF   20,W
+0036:  MOVWF  08
+....................       DELAY_MS(1000); 
+0037:  MOVLW  04
+0038:  MOVWF  22
+0039:  MOVLW  FA
+003A:  MOVWF  23
+003B:  CALL   004
+003C:  DECFSZ 22,F
+003D:  GOTO   039
+....................       FOR(I=0; I<8; I++) 
+003E:  CLRF   21
+003F:  MOVF   21,W
+0040:  SUBLW  07
+0041:  BTFSS  03.0
+0042:  GOTO   055
+....................       { 
+....................          Y = (Y<<1) | 0X01; 
+0043:  BCF    03.0
+0044:  RLF    20,W
+0045:  IORLW  01
+0046:  MOVWF  20
+....................          OUTPUT_D(Y); 
+0047:  BSF    03.5
+0048:  CLRF   08
+0049:  BCF    03.5
+004A:  MOVF   20,W
+004B:  MOVWF  08
+....................          DELAY_MS(1000); 
+004C:  MOVLW  04
+004D:  MOVWF  22
+004E:  MOVLW  FA
+004F:  MOVWF  23
+0050:  CALL   004
+0051:  DECFSZ 22,F
+0052:  GOTO   04E
+....................       } 
+0053:  INCF   21,F
+0054:  GOTO   03F
+....................    } 
+0055:  GOTO   031
+.................... } 
+....................  
+....................  
+0056:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE2   HS NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   NOWRT BORV40

@@ -1,0 +1,30 @@
+ÀÄBAI_705_ADC_2LM35
+   ÀÄMAIN  0/306  Ram=5
+      ÃÄ??0??
+      ÃÄSET_UP_PORT_IC_CHOT  0/32  Ram=0
+      ÃÄDOC_ND_LM35A  0/150  Ram=0
+      ³  ÃÄ@ITOF  0/54  Ram=2
+      ³  ÃÄ@DIVFF  0/346  Ram=14
+      ³  ÃÄ@SFTOI  0/56  Ram=4
+      ³  ÀÄ@DIV1616  0/66  Ram=5
+      ÃÄDOC_ND_LM35B  0/150  Ram=0
+      ³  ÃÄ@ITOF  0/54  Ram=2
+      ³  ÃÄ@DIVFF  0/346  Ram=14
+      ³  ÃÄ@SFTOI  0/56  Ram=4
+      ³  ÀÄ@DIV1616  0/66  Ram=5
+      ÃÄ@DIV1616  0/66  Ram=5
+      ÃÄ@DIV1616  0/66  Ram=5
+      ÃÄ@const106  0/32  Ram=0
+      ÃÄ@DIV1616  0/66  Ram=5
+      ÃÄ@const106  0/32  Ram=0
+      ÃÄ@DIV1616  0/66  Ram=5
+      ÃÄ@DIV1616  0/66  Ram=5
+      ÃÄ@const106  0/32  Ram=0
+      ÃÄ@DIV1616  0/66  Ram=5
+      ÃÄ@const106  0/32  Ram=0
+      ÀÄXUAT_4LED_7DOAN_4SO  0/44  Ram=4
+         ÃÄXUAT_1BYTE  0/42  Ram=3
+         ÃÄXUAT_1BYTE  0/42  Ram=3
+         ÃÄXUAT_1BYTE  0/42  Ram=3
+         ÃÄXUAT_1BYTE  0/42  Ram=3
+         ÀÄMO_IC_74573_A_THONG_DL  0/48  Ram=0

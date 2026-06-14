@@ -1,0 +1,20 @@
+[PROJECT]
+Target=BAI_518.hex
+Processor_Text=PIC18F4550
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=BAI_518.c
+[Directories]
+Include=C:\Program Files\PICC\Devices\;C:\Program Files\PICC\Drivers\
+[BAI_518.c]
+Type=4
+[mru-list]
+1=BAI_518.c
+[Opened Files]
+1=BAI_518.c
+2=tv_pickit2_shift_key4x4_138.c
+3=
+[Units]
+Count=1
+1=BAI_518 (main)

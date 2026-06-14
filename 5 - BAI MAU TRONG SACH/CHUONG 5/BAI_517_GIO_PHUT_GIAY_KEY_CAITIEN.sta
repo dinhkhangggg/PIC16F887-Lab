@@ -1,0 +1,64 @@
+
+ROM used: 1314 (4%)
+          1314 (4%) including unused fragments
+
+          1 Average locations per line
+          4 Average locations per statement
+
+RAM used: 50 (2%) at main() level
+          57 (3%) worst case
+
+Stack used: 5 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  116    98  28  BAI_517_GIO_PHUT_GIAY_KEY_CAITIEN.c
+  707   247  72  TV_PICKIT2_SHIFT_1.C
+  451     0   0  C:\Program Files (x86)\PICC\Devices\18F4550.H
+----- -----
+ 1274   345 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     44   2   2   195  4.8  PHIM_BT0
+0     44   2   2   195  4.8  PHIM_BT1
+0     44   2   2   195  4.8  PHIM_BT2
+0     42   2   0             @const106
+0     42   2   3   271  4.3  XUAT_1BYTE
+0     32   1   0   152  1.8  SET_UP_PORT_IC_CHOT
+0     46   2   0   119  1.7  MO_IC_74573_B_THONG_DL
+0     44   2   3   172  2.7  XUAT_8LED_7DOAN_QUET_1
+0     12   0   0    25  1.2  XUAT_8LED_7DOAN_QUET_TAT_LED
+0     34   1   0             @const172
+0     60   2   3   190  3.2  XUAT_8LED_7DOAN_QUET_2
+0     56   2   1   136  3.9  HIEN_THI_8LED_7DOAN_QUET_ALL
+0     16   1   0    29  1.2  INTERRUPT_TIMER1
+0    172   7   1   328  3.3  GIAI_MA_GAN_CHO_8LED_QUET
+0     72   3   4    68  2.4  @DIVS88
+0     42   2   0   295  3.7  TAT_2LED_CHINH
+0     32   1   0   100  2.9  PHIM_MOD
+0     78   3   0   388  6.0  PHIM_UP
+0     78   3   0   388  6.0  PHIM_DW
+0    178   7   0   904  6.3  MAIN
+
+Program metrics:
+    Functions               18
+    Statements              345
+    Comments                285
+    Volume (V)              7339
+    Difficilty (D)          66.0
+    Effort to implement (E) 484461
+    Time to implement (T)   7 hours, 29 minutes
+    Est Delivered Bugs (B)  2
+    Cyclomatic Complexity   39
+    Maintainability (MI)    85
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-00006     0  4  
+00008-00094   142  0  
+00096-07FFE  1168  31450  
+
+
+

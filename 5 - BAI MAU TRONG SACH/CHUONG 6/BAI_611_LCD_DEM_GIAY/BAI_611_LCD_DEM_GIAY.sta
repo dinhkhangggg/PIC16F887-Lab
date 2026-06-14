@@ -1,0 +1,60 @@
+
+ROM used: 650 (2%)
+          650 (2%) including unused fragments
+
+          1 Average locations per line
+          2 Average locations per statement
+
+RAM used: 29 (1%) at main() level
+          38 (2%) worst case
+
+Stack used: 7 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   27    16   6  BAI_611_LCD_DEM_GIAY.c
+  707   247  86  TV_PICKIT2_SHIFT_1.C
+  451     0   0  C:\Program Files\PICC\devices\18F4550.H
+   87    25   9  TV_PICKIT2_SHIFT_LCD.C
+----- -----
+ 1272   288 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     38   3   1             @delay_ms1
+0     42   3   3   271  4.3  XUAT_1BYTE
+0     32   2   0   152  1.8  SET_UP_PORT_IC_CHOT
+0     48   4   0   119  1.7  MO_IC_74573_A_THONG_DL
+0     44   3   0   172  1.8  XUAT_GLCD_LCD
+0     16   1   2    80  2.7  XUAT_LCD20X4
+0     26   2   1   102  2.1  LCD_XUAT_8BIT
+0     18   1   1    61  1.6  LCD_COMMAND
+0     18   1   1    61  1.6  LCD_DATA
+0     72   6   0   245  1.8  SETUP_LCD
+0     20   2   0             @const239
+0     26   2   3   147  3.7  LCD_GOTO_XY
+0     60   5   1   125  3.0  LCD_HIENTHI_DONGHO
+0     40   3   3             @DIV88
+0    102   8   1   221  3.9  MAIN
+0     10   1   0             @const250
+0     34   3   2             @PSTRINGC_228
+
+Program metrics:
+    Functions               12
+    Statements              288
+    Comments                299
+    Volume (V)              3104
+    Difficilty (D)          29.5
+    Effort to implement (E) 91473
+    Time to implement (T)   1 hours, 25 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   2
+    Maintainability (MI)    140
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   646  32118  
+
+
+

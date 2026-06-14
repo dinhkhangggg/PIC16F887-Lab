@@ -1,0 +1,28 @@
+#INCLUDE <TV_PICKIT2_SHIFT_1.C>
+#DEFINE PIR PIN_A3
+UNSIGNED CHAR I;
+INT1 TT_TRIAC=0;
+
+VOID KIEMTRA_PIR_MO_DEN()
+{
+   IF(INPUT(PIR)&&(TT_TRIAC==0))
+   {
+      TRIAC_2_OFF();
+      TT_TRIAC=1;
+   }
+   ELSE IF(!INPUT(PIR)&&(TT_TRIAC==1))
+   {
+      TRIAC_2_ON();
+      TT_TRIAC=0;
+   }
+}
+
+VOID MAIN()
+{
+   SET_UP_PORT_IC_CHOT();
+   TT_TRIAC=0;
+   WHILE(TRUE)
+   {
+      KIEMTRA_PIR_MO_DEN();
+   }
+}

@@ -1,0 +1,15 @@
+ÀÄBAI_831_PIR_DK_DEN
+   ÀÄMAIN  0/62  Ram=0
+      ÃÄ??0??
+      ÃÄSET_UP_PORT_IC_CHOT  0/32  Ram=0
+      ÀÄKIEMTRA_PIR_MO_DEN  0/34  Ram=1
+         ÃÄTRIAC_2_OFF  0/8  Ram=0
+         ³  ÀÄXUAT_BUZZER_RELAY  0/38  Ram=2
+         ³     ÃÄXUAT_1BYTE  0/42  Ram=3
+         ³     ÃÄXUAT_1BYTE  0/42  Ram=3
+         ³     ÀÄMO_IC_74573_B_THONG_DL  0/48  Ram=0
+         ÀÄTRIAC_2_ON  0/8  Ram=0
+            ÀÄXUAT_BUZZER_RELAY  0/38  Ram=2
+               ÃÄXUAT_1BYTE  0/42  Ram=3
+               ÃÄXUAT_1BYTE  0/42  Ram=3
+               ÀÄMO_IC_74573_B_THONG_DL  0/48  Ram=0
