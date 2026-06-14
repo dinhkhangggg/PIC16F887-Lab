@@ -8,7 +8,7 @@ Dự án này tập trung vào lập trình vi điều khiển **PIC16F887** s�
 
 ## 📂 Cấu Trúc Thư Mục
 
-Dưới đây là tổng quan cấu trúc thư mục của kho lưu trữ này (các phần mềm cài đặt và tài liệu cá nhân/hướng dẫn ban đầu đã được cấu hình ẩn qua `.gitignore` để giữ repo sạch sẽ):
+Dưới đây là tổng quan cấu trúc thư mục của kho lưu trữ này:
 
 ```text
 ├── 2 - BAI GIANG/                 # Slide bài giảng và hướng dẫn lý thuyết theo từng tuần
