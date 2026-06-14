@@ -1,6 +1,6 @@
 # Tài Liệu Thực Tập Vi Xử Lý (PIC16F887) - UTE
 
-Tài liệu, bài giảng, thư viện, mô phỏng Proteus và bài tập mẫu môn **Thực tập Vi xử lý (TT VXL)** tại Trường Đại học Sư phạm Kỹ thuật TP.HCM (**UTE**), giảng dạy bởi **Thầy Trương Ngọc Anh**.
+Tài liệu, bài giảng, thư viện, mô phỏng Proteus và bài tập mẫu môn **Thực tập Vi xử lý (TT VXL)** tại Trường Đại học Công nghệ Kỹ thuật TP.HCM (**UTE**), giảng dạy bởi **Thầy Trương Ngọc Anh**.
 
 Dự án này tập trung vào lập trình vi điều khiển **PIC16F887** sử dụng trình biên dịch **CCS C** và bo thí nghiệm **PICKIT2 SHIFT** (mô phỏng trên Proteus).
 
